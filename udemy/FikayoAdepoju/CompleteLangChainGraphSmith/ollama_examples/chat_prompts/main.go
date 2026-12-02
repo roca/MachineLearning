@@ -20,7 +20,7 @@ func main() {
 	ctx := context.Background()
 
 	chatPrompTemplate1 := prompts.NewSystemMessagePromptTemplate(
-		"Reply every prompt in French.",
+		"Reply every prompt in {{.language}}.",
 		nil,
 	)
 
@@ -33,27 +33,19 @@ func main() {
 		[]prompts.MessageFormatter{chatPrompTemplate1, chatPrompTemplate2},
 	)
 
-	prompt, err := template.FormatPrompt(map[string]any{"country": "Nigeria"})
+	prompt, err := template.FormatPrompt(map[string]any{
+		"country":  "United States",
+		"language": "English",
+	})
 	if err != nil {
 		log.Fatal(err)
-	}
-
-	chatMessages := prompt.Messages()
-
-	var messagesContent []llms.MessageContent
-	for _, message := range chatMessages {
-		messagesContent = append(messagesContent, llms.TextParts(message.GetType(), message.GetContent()))
 	}
 
 	fmt.Println("Response from Ollama:")
-	completion, err := llm.GenerateContent(ctx, messagesContent, llms.WithTemperature(0.7))
+	completion, err := llm.Call(ctx, prompt.String(), llms.WithTemperature(0.7))
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	for _, choice := range completion.Choices {
-		fmt.Println(choice.GenerationInfo)
-		fmt.Println(choice.Content)
-	}
-
+	fmt.Println(completion)
 }
