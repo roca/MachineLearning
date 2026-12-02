@@ -21,7 +21,7 @@ func main() {
 
 	chatPrompTemplate1 := prompts.NewSystemMessagePromptTemplate(
 		"Reply every prompt in {{.language}}.",
-		nil,
+		[]string{"language"},
 	)
 
 	chatPrompTemplate2 := prompts.NewHumanMessagePromptTemplate(
@@ -35,7 +35,7 @@ func main() {
 
 	prompt, err := template.FormatPrompt(map[string]any{
 		"country":  "United States",
-		"language": "English",
+		"language": "French",
 	})
 	if err != nil {
 		log.Fatal(err)
