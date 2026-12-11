@@ -35,7 +35,7 @@ var presidentSchema = `{
 func main() {
 	var options []ollama.Option
 
-	options = append(options, ollama.WithModel("mistral"))
+	options = append(options, ollama.WithModel("gemma3"))
 
 	llm, err := ollama.New(options...)
 	if err != nil {
@@ -48,14 +48,17 @@ func main() {
 	// callOptions = append(callOptions, llms.WithJSONMode())       // Enable JSON mode for structured output
 	callOptions = append(callOptions, llms.WithTemperature(0.0)) // Set temperature to 0 for deterministic output
 
-	systemPrompt := fmt.Sprintf("You are a helpful assistant that provides information about the president in JSON format according to the following schema: %s", presidentSchema)
+	systemPrompt := fmt.Sprintf("You are a helpful assistant that provides information about the president in JSON format according to the following schema:\n\n %s\n\n", presidentSchema)
+	fmt.Println("System Prompt:")
+	fmt.Println(systemPrompt)
+
 	messages := []llms.MessageContent{
 		llms.TextParts(llms.ChatMessageTypeSystem, systemPrompt),
-		llms.TextParts(llms.ChatMessageTypeHuman, "Who is the president of France?"),
+		llms.TextParts(llms.ChatMessageTypeHuman, "Who is the president of the country whos capital is Washington D.C.? Respond in JSON format according to the schema provided."),
 	}
 
 	fmt.Println("Response from Ollama:")
-	completion, err := llm.GenerateContent(ctx, messages, llms.WithTemperature(0.7))
+	completion, err := llm.GenerateContent(ctx, messages, llms.WithTemperature(0.0))
 	if err != nil {
 		log.Fatal(err)
 	}
