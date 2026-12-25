@@ -5,6 +5,7 @@ go 1.27.3
 require github.com/tmc/langchaingo v0.1.15
 
 require (
+	github.com/Code-Hex/go-generics-cache v1.3.1 // indirect
 	github.com/Masterminds/goutils v1.1.1 // indirect
 	github.com/Masterminds/semver/v3 v3.2.0 // indirect
 	github.com/Masterminds/sprig/v3 v3.2.3 // indirect
